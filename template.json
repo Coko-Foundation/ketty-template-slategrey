@@ -1,0 +1,23 @@
+{
+  "name": "Lategrey",
+  "version": "0.0.1",
+  "author": "Agathe Baëz",
+  "license": "MIT",
+  "platform": "ketida",
+  "target": {
+    "pagedjs": [
+      {
+        "trimSize": "8.5x11",
+        "file": "lategrey-us-letter.css"
+      },
+      {
+        "trimSize": "6x9",
+        "file": "lategrey-us-trade.css"
+      },
+      {
+        "trimSize": "5.5x8.5",
+        "file": "lategrey-digest.css"
+      }
+    ]
+  }
+}
