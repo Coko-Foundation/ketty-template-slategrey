@@ -9,7 +9,6 @@
   font-weight:200 500;
   font-style:italic; }
 html{
-  //line-height:1.15;
   -ms-text-size-adjust:100%;
   -webkit-text-size-adjust:100%;
 }
@@ -515,9 +514,16 @@ figure + p{
         margin-left:var(--pagedjs-width);
     }
 }
-h1.component-title{
-  string-set:title content(text);
+
+/* title removed until we got a better solution */
+/* h1.component-title { */
+/*   string-set:title content(text); */
+/* } */
+
+.running-left {
+  string-set: title content(text);
 }
+
 @page{
   margin-top:55mm;
   margin-bottom:45mm;
