@@ -5,6 +5,10 @@
   "license": "MIT",
   "platform": "ketida",
   "target": {
+    "epub": {
+      "file": "lategrey-epub.css"
+    },
+
     "pagedjs": [
       {
         "trimSize": "8.5x11",
