@@ -4,6 +4,7 @@
   "author": "Agathe Baëz",
   "license": "MIT",
   "platform": "ketida",
+  "thumbnailFile": "lategrey.png",
   "target": {
     "epub": {
       "file": "lategrey-epub.css"
