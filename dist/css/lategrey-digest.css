@@ -1,3 +1,4 @@
+@charset "utf-8";
 @font-face {
   font-family: Newsreader;
   src: url("/fonts/Newsreader-VariableFont_opsz,wght.ttf");
@@ -81,6 +82,8 @@ textarea:not([rows]) {
   --page-margin-bottom: 35mm;
   --page-margin-left: 23mm;
   --page-margin-right: 23mm;
+  --page-margin-left-right: calc(var(--page-margin-right) * 4);
+  --page-width-sin-margin: calc(var(--pagedjs-pagebox-width)  - var(--page-margin-left-right));
 }
 
 .copyrights-page :-webkit-any(.copyright-before, p, .copyright-after) {
@@ -132,7 +135,7 @@ nav a {
 nav li::marker {
   font-size: calc(var(--font-size) * 1.2);
   color: #fff;
-  content: attr(data-item-num);
+  content: attr(data-item-num) ". ";
 }
 
 nav li {
@@ -142,6 +145,14 @@ nav li {
 #toc-ol ol {
   margin-top: 6px;
   margin-bottom: 15px;
+}
+
+.toc-body a:after {
+  content: "" target-counter(attr(href), page);
+  float: right;
+  margin-right: -2ch;
+  font-style: normal;
+  display: inline-block;
 }
 
 html {
@@ -208,24 +219,24 @@ h1, h2, h3 {
 }
 
 .chapter-number {
+  top: calc(var(--pagedjs-pagebox-height) / 4.5);
   opacity: .3;
   letter-spacing: -6pc;
   font-size: 440px;
   font-weight: 500;
   position: relative;
-  top: 190px;
   left: -50px;
 }
 
 .chapter header h1, h1 strong {
   z-index: 2000;
-  max-width: 11ch;
-  margin-top: 320px;
+  top: calc(var(--pagedjs-pagebox-height) / 2.8);
+  margin-left: calc(var(--page-width-sin-margin) * -.5);
+  width: var(--page-width-sin-margin);
   font-size: 60px;
   font-weight: 500;
   position: absolute;
-  top: 0%;
-  left: 8%;
+  left: 50%;
 }
 
 .title-page header h1 {
@@ -276,7 +287,8 @@ li p {
 
 ul:not(#toc-ol) li::marker {
   color: var(--color-une);
-  content: "â€¢";
+  content: "·";
+  font-weight: 900;
 }
 
 ol:not(#toc-ol) li::marker {
@@ -289,7 +301,7 @@ ul ul {
 }
 
 ul ul li::marker {
-  content: "-";
+  content: "–" !important;
 }
 
 figure {
@@ -347,16 +359,12 @@ p, li, h1, h2, h3, h4, h5, h6 {
   break-inside: avoid;
 }
 
-h1 + h2, h1 + h3, h1 + h4, h1 + h5, h1 + h6, h2 + h2, h2 + h3, h2 + h4, h2 + h5, h2 + h6, h3 + h2, h3 + h3, h3 + h4, h3 + h5, h3 + h6, h4 + h2, h4 + h3, h4 + h4, h4 + h5, h4 + h6, h5 + h2, h5 + h3, h5 + h4, h5 + h5, h5 + h6, h6 + h2, h6 + h3, h6 + h4, h6 + h5, h6 + h6, h1 + p, h2 + p, h3 + p, h4 + p, h5 + p, h6 + p, h1 + ol, h2 + ol, h3 + ol, h4 + ol, h5 + ol, h6 + ol, h1 + ul, h2 + ul, h3 + ul, h4 + ul, h5 + ul, h6 + ul, li ul, li ol {
-  page-break-before: avoid;
-  break-before: avoid;
+h1, h2, h3, h4, h5, h6, li ul, li ol {
+  break-after: avoid;
+  page-break-after: avoid;
 }
 
-h1 + figure, h2 + figure, h3 + figure, h4 + figure, h5 + figure, h6 + figure {
-  page-break-before: avoid;
-}
-
-h1 + p, h2 + p, h3 + p, h4 + p, h5 + p, h6 + p figure + p {
+h1 + p, h2 + p, h3 + p, h4 + p, h5 + p, h6 + p, figure + p {
   text-indent: 0;
 }
 
