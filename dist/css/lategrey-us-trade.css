@@ -368,8 +368,7 @@ h1, h2, h3, h4, h5, h6, li ul, li ol {
   page-break-after: avoid;
 }
 
-h1 + p, h2 + p, h3 + p, h4 + p, h5 + p, h6 + p, figure + p {
-  text-indent: 0;
+h1 + p, h2 + p, h3 + p, h4 + p, h5 + p, h6 + p, figure + p, header + p {
   text-indent: 0;
 }
 
