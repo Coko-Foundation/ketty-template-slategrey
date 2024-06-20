@@ -73,6 +73,7 @@ textarea:not([rows]) {
   --weight-titre: 300;
   --color-body: #222;
   --color-une: lightslategrey;
+  --color-une-fade: #cad7e3;
   --color-deux: #0f0e0f;
   --font-size: 9pt;
   --font-lineHeight: 14pt;
@@ -138,14 +139,18 @@ nav a {
 
 nav li::marker {
   font-size: calc(var(--font-size) * 1.2);
-  color: #fff;
+  color: #fff !important;
   content: attr(data-item-num) ". ";
 }
 
 nav li {
   margin-bottom: 8px;
+  text-align: left;
 }
-
+nav span.name {
+  width: 30ch;
+  display: inline-flex;
+}
 #toc-ol ol {
   margin-top: 6px;
   margin-bottom: 15px;
@@ -216,10 +221,22 @@ h1, h2, h3 {
   font-family: var(--font-titre);
 }
 
-.chapter header {
+.part header, .chapter header {
   text-align: center;
   color: var(--color-paper);
   margin: 0;
+}
+
+.part-number {
+  opacity: .3;
+  font-size: 200px;
+  font-weight: 500;
+  position: relative;
+}
+
+.part header h1 {
+  margin-top: -3.5em;
+  font-size: 40px;
 }
 
 .chapter-number {
@@ -548,4 +565,28 @@ h1.component-title {
   @bottom-center {
     content: none;
   }
+}
+
+section.part {
+  page: part;
+}
+
+section.part header {
+  break-before: right;
+}
+
+@page part {
+  background-color: var(--color-une-fade);
+
+  @top-center {
+    content: none;
+  }
+
+  @bottom-center {
+    content: none;
+  }
+}
+
+.part header {
+  color: var(--color-une);
 }
