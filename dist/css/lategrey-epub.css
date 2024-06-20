@@ -411,10 +411,16 @@ h1, h2, h3 {
   font-family: Newsreader;
 }
 
-.chapter header {
+.chapter header, .part header {
   break-after: page;
   break-before: page;
   text-align: center;
+}
+
+.part-number {
+  color: #d3d3d3;
+  font-size: 70px;
+  font-weight: 500;
 }
 
 .chapter-number {
@@ -423,8 +429,12 @@ h1, h2, h3 {
   font-weight: 500;
 }
 
-.chapter header h1, h1 strong {
+.part header h1, .chapter header h1, h1 strong {
   font-weight: 500;
+}
+
+.part header h1 {
+  color: #789;
 }
 
 h1 {
