@@ -529,60 +529,34 @@ h1.component-title {
     content: none;
   }
 }
-
-.chapter header {
-  page: chapitre-ouverture;
-  break-before: right;
-  break-after: page;
-}
-
-@page chapitre-ouverture {
-  background-color: var(--color-une);
-  margin: 10mm;
-
-  @top-center {
-    content: none;
-  }
-
-  @bottom-center {
-    content: none;
-  }
-}
-
+/*  Chapter 
+------------------------------------------------- */
 .chapter {
   page: chapitre;
+  break-before: right;
 }
-
+.chapter header {
+  break-after: page;
+}
 @page chapitre:first {
-  @top-center {
-    content: none;
-  }
-
-  @bottom-center {
-    content: none;
-  }
+  background-color: var(--color-une);
+  margin: 10mm;
+  @top-center{ content: none; }
+  @bottom-center{ content: none; }
 }
+
+/* Part  
+------------------------------------------------- */
 
 section.part {
   page: part;
-}
-
-section.part header {
   break-before: right;
 }
-
 @page part {
   background-color: var(--color-une-fade);
-
-  @top-center {
-    content: none;
-  }
-
-  @bottom-center {
-    content: none;
-  }
+  @top-center{ content: none; }
+  @bottom-center{ content: none; }
 }
-
 .part header {
   color: var(--color-une);
 }
