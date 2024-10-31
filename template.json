@@ -23,6 +23,9 @@
         "trimSize": "5.5x8.5",
         "file": "lategrey-digest.css"
       }
-    ]
+    ],
+    "web": {
+      "file": "lategrey-web.css"
+    }
   }
 }
