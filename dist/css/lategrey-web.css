@@ -483,3 +483,16 @@ h4 {
 body:has(.title-page) #nav-section a {
   color: white;
 }
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+table, td, tr{ 
+  border: 1px solid var(--color-une); 
+}
+
+td {
+  padding-inline: 5px;
+}
