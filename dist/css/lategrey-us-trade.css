@@ -155,6 +155,21 @@ nav span.name {
   margin-top: 6px;
   margin-bottom: 15px;
 }
+#toc-ol {
+  counter-reset: chapterCounter;
+}
+
+#toc-ol .toc-unnumbered::marker,
+#toc-ol .toc-part::marker {
+  content: '';
+}
+
+#toc-ol .toc-chapter {
+  counter-increment: chapterCounter;
+}
+#toc-ol .toc-chapter::marker {
+  content: counter(chapterCounter) ". ";
+}
 
 .toc-body a:after {
   content: "" target-counter(attr(href), page);
